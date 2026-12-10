@@ -111,8 +111,9 @@ CPam::CPam() {
 
     m_sConversationState.waitForInput = [this]() { this->waitForInput(); };
 
+    static const auto DEFERSTART        = g_pConfigManager->getValue<Hyprlang::INT>("auth:pam:defer_start");
     static const auto ENABLEFINGERPRINT = g_pConfigManager->getValue<Hyprlang::INT>("auth:fingerprint:enabled");
-    m_sConversationState.deferStart     = *ENABLEFINGERPRINT;
+    m_sConversationState.deferStart     = *DEFERSTART || *ENABLEFINGERPRINT;
 }
 
 CPam::~CPam() {
